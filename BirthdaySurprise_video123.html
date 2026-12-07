@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="1.jpeg" type="image/jpg" />
+    <title>Birthday Surprise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --muted: #907e95;
+        --rose-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='45%25' cy='35%25' r='70%25'%3E%3Cstop offset='0' stop-color='%23ff6b7d'/%3E%3Cstop offset='0.6' stop-color='%23d8132f'/%3E%3Cstop offset='1' stop-color='%237a0014'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M16 20 C16 25 17 28 19 31' stroke='%231f7a3a' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M17 26 C21 24 24 25 25 27 C22 29 19 28 17 26Z' fill='%232a9a4a'/%3E%3Ccircle cx='16' cy='12' r='10.5' fill='url(%23g)' stroke='%236b0012' stroke-width='0.8'/%3E%3Cpath d='M16 5.5 C22 5.5 24.5 11 20.5 14.5 C17 17 11.5 14 13 9.8 C14.2 7 18.5 7.2 18 10.5 C17.8 12 15.5 12.2 15.3 10.8' stroke='%237a0014' stroke-width='1.3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M8 10 C8.5 7 10.5 5.5 12 5' stroke='%23ff9aa8' stroke-width='1.2' fill='none' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E");
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      /* Custom red rose cursor */
+      html,
+      body,
+      * {
+        cursor:
+          url("/rose\ \(1\).png") 0 0,
+          auto;
+      }
+      button,
+      .btn,
+      a {
+        cursor:
+          url("/rose\ \(1\).png") 0 0,
+          pointer;
+      }
+
+      body {
+        background-color: #ffe5c2;
+        font-family: "DM Sans", "Arial", sans-serif;
+        text-align: center;
+        padding: 50px;
+        overflow-x: hidden;
+      }
+      h1 {
+        color: #ff69b4;
+        font-family: "Playfair Display", serif;
+        font-size: clamp(34px, 7vw, 56px);
+      }
+
+      p {
+        font-size: 18px;
+        color: #333;
+      }
+      .surprise-image {
+        width: min(300px, 80%);
+        height: auto;
+        margin-top: 20px;
+        border-radius: 16px;
+        box-shadow: 0 14px 34px #a77b9230;
+      }
+      .button {
+        background-color: #ff69b4;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+      .lead {
+        max-width: 540px;
+        margin: 0 auto 28px;
+        color: var(--muted);
+        line-height: 1.8;
+        font-size: 20px;
+      }
+      .lead2 {
+        font-size: 36px;
+        color: #ff69b4;
+      }
+      .btn {
+        border: 0;
+        border-radius: 999px;
+        padding: 14px 23px;
+        background: #d993b0;
+        color: white;
+        font: inherit;
+        box-shadow: 0 9px 24px #d993b044;
+        transition: 0.2s;
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 13px 28px #d993b055;
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(32px, 5vw, 46px);
+        margin: 10px 0 12px;
+        color: #765d7d;
+      }
+      .section-copy {
+        color: var(--muted);
+        line-height: 1.8;
+        max-width: 570px;
+        margin: 0 auto 32px;
+      }
+      .btn.secondary {
+        background: #fff;
+        color: #a87591;
+        border: 1px solid #f0d8e3;
+        box-shadow: none;
+      }
+      .letter-card {
+        max-width: 650px;
+        margin: 30px auto 0;
+        background: #fffdfd;
+        border: 1px solid #f2dfe8;
+        border-radius: 24px;
+        padding: 34px clamp(22px, 5vw, 48px);
+        box-shadow: 0 18px 55px #a77b9220;
+        text-align: left;
+        position: relative;
+      }
+      .letter-card:before {
+        content: "✿";
+        position: absolute;
+        top: 17px;
+        right: 24px;
+        color: #e8b2c8;
+        font-size: 24px;
+      }
+      .letter-card p {
+        line-height: 1.9;
+        color: #867487;
+      }
+      .letter-card .sign {
+        color: #b77f9a;
+        font-family: "Playfair Display", serif;
+        font-size: 21px;
+        font-style: italic;
+      }
+      .hidden {
+        display: none;
+      }
+      .section-inner {
+        max-width: 1000px;
+        margin: auto;
+        text-align: center;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        max-width: 960px;
+        margin: 35px auto;
+      }
+      .photo {
+        background: white;
+        padding: 11px 11px 18px;
+        border-radius: 8px;
+        box-shadow: 0 12px 30px #967a9820;
+        transform: rotate(var(--tilt));
+        transition: 0.25s;
+        object-fit: cover;
+      }
+      .photo:hover {
+        transform: rotate(0) translateY(-7px);
+      }
+      .photo small {
+        display: block;
+        padding-top: 12px;
+        color: #9a879b;
+        font-family: "Playfair Display", serif;
+        font-size: 15px;
+      }
+      .photo-frame {
+        aspect-ratio: 4/5;
+        border-radius: 5px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(145deg, #f8dce7, #e9e1f7);
+        color: #a77e9b;
+        font-size: 34px;
+        overflow: hidden;
+      }
+      .photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .video-gallery {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        max-width: 520px;
+        margin: 10px auto 35px;
+      }
+      .video-gallery .photo-frame {
+        aspect-ratio: 9/16;
+        background: #000;
+      }
+      .video-gallery video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .video-caption {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(18px, 4vw, 24px);
+        font-style: italic;
+        color: #9a879b;
+        margin: -12px auto 35px;
+      }
+
+      @media (max-width: 760px) {
+        body {
+          padding: 28px 16px;
+        }
+        .lead {
+          font-size: 18px;
+        }
+        .gallery {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 14px;
+        }
+        .photo {
+          padding: 7px 7px 12px;
+          object-fit: cover;
+        }
+        .photo small {
+          font-size: 13px;
+          padding-top: 9px;
+         
+        }
+        .letter-card {
+          border-radius: 18px;
+          
+        }
+      }
+      @media (max-width: 380px) {
+        .btn {
+          padding: 12px 18px;
+          font-size: 14px;
+        }
+        .lead2 {
+          font-size: 30px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .btn,
+        .photo {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1><i>Little Surprise</i></h1>
+
+    <p class="lead">
+      Click the button below to reveal a special birthday surprise!
+    </p>
+    <section>
+      <p class="lead">
+        Someone's day just got a little more magical. So here's a small corner
+        of the internet, made to celebrate you.🥳
+      </p>
+      <br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
+      <button class="btn" onclick="showSurprise()">
+        Click for a Birthday Surprise!
+      </button>
+      <div id="surprise" style="display: none">
+        <br /><br /><br /><br /><br /><br /><br /><br />
+        <h1>Happy Birthday!</h1>
+        <br />
+        <p class="lead2">🥳</p>
+        <img src="/2/WhatsApp Image 2026-12-07 at 13.21.33.jpeg" alt="Birthday Cake" class="surprise-image" />
+
+        <br /><br /><br /><br />
+        <button
+          class="btn"
+          onclick="
+            document
+              .querySelector('#letter')
+              .scrollIntoView({ behavior: 'smooth' })
+          "
+        >
+          Open your little surprise ✨
+        </button>
+        <section id="letter">
+          <br /><br /><br /><br /><br /><br /><br /><br />
+          <h2 class="section-title">A Little Surprise Letter💌</h2>
+          <p class="section-copy">
+            Some wishes are better when they're written down.
+          </p>
+          <p class="lead">
+            Wishing you a day filled with love, joy, and all your favorite
+            things!
+          </p>
+          <br /><br />
+          <button
+            class="btn secondary"
+            id="openLetter"
+            onclick="
+              document.getElementById('letterCard').classList.toggle('hidden')
+            "
+          >
+            Open the letter
+          </button>
+
+          <article class="letter-card hidden" id="letterCard">
+            <p>Happy Birthday Tanishka,</p>
+            <p>
+              I hope today brings you the kind of happiness that stays even
+              after the candles are blown out.I still remember those days at the
+              institute when we laugh all the day and I still remember all the
+              bus moments. I really wish that, no matter where we both are, the
+              world would be brighter with you in it. I hope this new year gives
+              you a hundred little reasons to smile.
+            </p>
+            <p>
+              Have the happiest birthday. You deserve all the good things. 🌸
+            </p>
+            <p class="sign">Someone who thinks you're pretty special ♡</p>
+          </article>
+          <p class="lead">
+            May this year bring you endless happiness and unforgettable
+            memories. Enjoy your special day to the fullest!
+          </p>
+          <br /><br />
+          <p class="lead">With love and best wishes,</p>
+          <p class="lead">Sarvagya Garg</p>
+          <br /><br />
+          <center>
+            <button
+              class="btn"
+              onclick="
+                document
+                  .getElementById('moments')
+                  .scrollIntoView({ behavior: 'smooth' })
+              "
+            >
+              Click for a Birthday Surprise!
+            </button>
+          </center>
+        </section>
+      </div>
+    </section>
+    <script>
+      function showSurprise() {
+        var s = document.getElementById("surprise");
+        s.style.display = "block";
+        s.scrollIntoView({ behavior: "smooth" });
+      }
+    </script>
+    <br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
+    <br /><br /><br /><br /><br /><br /><br />
+
+    <section id="moments">
+      <div class="section-inner">
+        <div class="eyebrow">Little Snapshots</div>
+        <h2 class="section-title">A gallery of good vibes 📸</h2>
+        <p class="section-copy">A few of my favourite moments with you.</p>
+        <div class="gallery">
+          <div class="photo" style="--tilt: -3deg">
+            <div class="photo-frame" id="photo1">
+              <img  src="/2/1 (1).jpeg"/>
+            </div>
+            <small>little things</small>
+          </div>
+          <div class="photo" style="--tilt: 2deg">
+            <div class="photo-frame" id="photo2">
+              <img src="/2/2.jpeg"/>
+            </div>
+            <small>soft moments</small>
+          </div>
+          <div class="photo" style="--tilt: -2deg">
+            <div class="photo-frame" id="photo3">
+              <img src="/2/3 (1).jpeg"/>
+            </div>
+            <small>bright days</small>
+          </div>
+          <div class="photo" style="--tilt: 3deg">
+            <div class="photo-frame" id="photo4">
+              <img src="/2/4.jpeg"/>
+            </div>
+            <small>happy faces</small>
+          </div>
+        </div>
+
+        <div class="video-gallery">
+          <div class="photo" style="--tilt: -2deg">
+            <div class="photo-frame">
+              <video src="/2/1.mp4" controls>
+            </div>
+          </div>
+          <div class="photo" style="--tilt: 2deg">
+            <div class="photo-frame">
+              <video src="/2/2.mp4" controls>
+            </div>
+          </div>
+        </div>
+        <p class="video-caption">shy moments with you</p>
+       
+      </div>
+    </section>
+      <section id="final">
+        <div class="section-inner">
+          <div class="eyebrow">one last thing</div>
+          <h2 class="section-title">A little reminder 💗</h2>
+          <div class="final-note">
+            <div style="font-size:34px">🌙 ✨ 🌷</div>
+            <p>I hope this year is gentle with you, full of unexpected happiness, lovely people, and moments you'll want to remember forever.</p>
+            <h3 style="color:#b77f9a;font-size:25px;margin-bottom:0">Happy Birthday!</h3>
+            <p style="margin-bottom:0">Keep shining, birthday star. ♡</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>made with ♡ and a little bit of birthday magic</footer>
+  </div>
+    <br /><br /><br /><br /><br /><br /><br /><br /><br />
+  </body>
+</html>
